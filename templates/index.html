@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MindCare - AI Mental Health Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="logo">🧠</div>
+        <h1>MindCare</h1>
+        <p class="subtitle">Gentle support for your emotional well-being</p>
+      </header>
+
+      <main class="main">
+        <section class="card input-card">
+          <form method="POST" action="/" class="chat-form">
+            <label for="user_input" class="visually-hidden">Share what's on your mind</label>
+            <textarea
+              id="user_input"
+              name="user_input"
+              rows="6"
+              placeholder="Share what's on your mind..."
+              required
+            >{{ user_text }}</textarea>
+            <button type="submit" class="send-btn">Send</button>
+          </form>
+        </section>
+
+        {% if ai_response %}
+        <section class="card response-card" aria-live="polite">
+          <div class="chat-bubble bot">
+            <div class="avatar" aria-hidden="true">🤖</div>
+            <div class="message">{{ ai_response }}</div>
+          </div>
+        </section>
+        {% endif %}
+
+        {% if helpline_info %}
+        <section class="card helpline-card" role="note">
+          <h2>Helpful Resources</h2>
+          <p class="helpline-title">{{ helpline_info.title }}</p>
+          <ul class="helplines">
+            <li>{{ helpline_info.us }}</li>
+            <li>{{ helpline_info.in }}</li>
+            <li>{{ helpline_info.intl }}</li>
+          </ul>
+        </section>
+        {% endif %}
+      </main>
+
+      <footer class="footer">MindCare © 2025 | For Emotional Well-being Support</footer>
+    </div>
+
+    <script>
+      // Smooth reveal for response card
+      document.addEventListener('DOMContentLoaded', () => {
+        const response = document.querySelector('.response-card');
+        if (response) {
+          response.classList.add('visible');
+        }
+      });
+    </script>
+  </body>
+  </html>
+
+
